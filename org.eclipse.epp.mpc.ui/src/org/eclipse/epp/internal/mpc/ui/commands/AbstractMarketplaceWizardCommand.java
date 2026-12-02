@@ -45,6 +45,7 @@ import org.eclipse.equinox.internal.p2.discovery.DiscoveryCore;
 import org.eclipse.equinox.internal.p2.ui.discovery.wizards.DiscoveryWizard;
 import org.eclipse.jface.wizard.WizardDialog;
 import org.eclipse.osgi.util.NLS;
+import org.eclipse.swt.widgets.Shell;
 import org.eclipse.ui.PlatformUI;
 import org.eclipse.ui.statushandlers.StatusManager;
 
@@ -54,23 +55,37 @@ import org.eclipse.ui.statushandlers.StatusManager;
  */
 public abstract class AbstractMarketplaceWizardCommand extends AbstractHandler implements IHandler {
 
+	private static Shell wizardShell;
+
 	private List<CatalogDescriptor> catalogDescriptors;
 
 	private CatalogDescriptor selectedCatalogDescriptor;
 
 	@Override
 	public Object execute(ExecutionEvent event) throws ExecutionException {
+		if (wizardShell != null) {
+			wizardShell.setActive();
+			return null;
+		}
+
 		final MarketplaceCatalog catalog = createCatalog();
-		if (catalog == null)
-		{
-			return null;//errors have already been logged, just return
+		if (catalog == null) {
+			return null; //errors have already been logged, just return
 		}
 		MarketplaceCatalogConfiguration configuration = createConfiguration(catalog, event);
-		if (configuration == null)
-		{
-			return null;//errors have already been logged, just return
+		if (configuration == null) {
+			return null; //errors have already been logged, just return
 		}
+
 		DiscoveryWizard wizard = createWizard(catalog, configuration, event);
+		PlatformUI.getWorkbench().getDisplay().asyncExec(() -> {
+			wizardShell = wizard.getShell();
+			if (wizardShell != null) {
+				wizardShell.addDisposeListener(e -> {
+					wizardShell = null;
+				});
+			}
+		});
 		openWizardDialog(wizard, event);
 
 		return null;
