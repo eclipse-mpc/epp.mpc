@@ -14,6 +14,10 @@ package org.eclipse.epp.mpc.core.model;
 
 import java.util.List;
 
+/**
+ * @noextend This interface is not intended to be extended by clients.
+ * @noimplement This interface is not intended to be implemented by clients.
+ */
 public interface IFavoriteList extends IIdentifiable {
 	String getOwner();
 

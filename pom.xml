@@ -8,7 +8,7 @@
 
 	<groupId>org.eclipse.epp.mpc</groupId>
 	<artifactId>org.eclipse.epp.mpc-parent</artifactId>
-	<version>1.14.0-SNAPSHOT</version>
+	<version>1.15.0-SNAPSHOT</version>
 	<packaging>pom</packaging>
 
 	<properties>
@@ -264,7 +264,7 @@
 				<plugin>
 					<groupId>org.eclipse.cbi.maven.plugins</groupId>
 					<artifactId>eclipse-jarsigner-plugin</artifactId>
-					<version>1.5.7</version>
+					<version>1.5.8</version>
 				</plugin>
 			</plugins>
 		</pluginManagement>
