@@ -25,7 +25,9 @@ import org.eclipse.epp.mpc.core.model.INode;
 import org.eclipse.epp.mpc.ui.IMarketplaceClientConfiguration;
 import org.eclipse.epp.mpc.ui.IMarketplaceClientService;
 import org.eclipse.epp.mpc.ui.MarketplaceClient;
+import org.eclipse.equinox.internal.p2.ui.discovery.util.WorkbenchUtil;
 import org.eclipse.jface.dialogs.IDialogConstants;
+import org.eclipse.swt.widgets.Shell;
 import org.eclipse.ui.PlatformUI;
 import org.eclipse.ui.progress.UIJob;
 
@@ -39,8 +41,11 @@ final class ShowNatureProposalsJob extends UIJob {
 
 	@Override
 	public IStatus runInUIThread(IProgressMonitor monitor) {
-		ShowNatureProposalsDialog dialog = new ShowNatureProposalsDialog(
-				PlatformUI.getWorkbench().getActiveWorkbenchWindow().getShell(), candidates);
+		Shell shell = WorkbenchUtil.getShell();
+		if (shell == null) {
+			return Status.CANCEL_STATUS;
+		}
+		ShowNatureProposalsDialog dialog = new ShowNatureProposalsDialog(shell, candidates);
 		if (dialog.open() == IDialogConstants.CANCEL_ID) {
 			return Status.CANCEL_STATUS;
 		}
