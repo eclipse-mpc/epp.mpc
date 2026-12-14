@@ -60,6 +60,9 @@ final class ShowFileSupportProposalsJob extends UIJob {
 	@Override
 	public IStatus runInUIThread(IProgressMonitor monitor) {
 		final Shell shell = WorkbenchUtil.getShell();
+		if (shell == null) {
+			return Status.CANCEL_STATUS;
+		}
 		String fileExtensionLabel = DiscoverFileSupportJob.getFileExtensionLabel(fileName);
 		final ShowFileSupportProposalsDialog dialog = new ShowFileSupportProposalsDialog(shell, fileExtensionLabel,
 				defaultDescriptor);
